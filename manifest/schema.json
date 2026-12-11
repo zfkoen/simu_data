@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-12 00:30（Asia/Shanghai）",
+  "description": "simu_data 公开行情分片结构机器契约。路径规律、字段、枚举、顺序如下；前端/脚本读取以此为准。",
+  "paths": {
+    "stock_shard": "shards/{market}/{code}.json",
+    "index_shard": "indices/{prefix}{code}.json",
+    "manifest": "manifest/pool_600.csv",
+    "reserved": "shards/{market}/{period}/{fq}/{code}.json"
+  },
+  "enums": {
+    "market": ["sh", "sz", "bj"],
+    "period": ["day", "15min", "60min"],
+    "fq": ["qfq", "none"],
+    "board": ["main", "star", "chinext", "bj"],
+    "status": ["listed", "suspended", "delisted"]
+  },
+  "meta_fields": [
+    "code", "market", "name", "period", "fq", "source", "version",
+    "rows_count", "first_date", "last_date", "generated_at", "note"
+  ],
+  "row_fields": ["date", "open", "close", "high", "low", "volume"],
+  "row_order": ["date", "open", "close", "high", "low", "volume"],
+  "row_field_types": {
+    "date": "YYYY-MM-DD string",
+    "open": "number | null",
+    "close": "number | null",
+    "high": "number | null",
+    "low": "number | null",
+    "volume": "number | null"
+  },
+  "missing_rule": "停牌/缺位交易日不出现在 rows；不补 0、不插值；缺位记 null。",
+  "fq_default": "qfq",
+  "source_chain": ["ths(主,按年分段)", "tencent(备)", "sina(仅后端备用)"],
+  "pool": {
+    "count": 600,
+    "counts": {"main": 400, "star": 80, "chinext": 80, "bj": 40},
+    "prefix": {
+      "main": ["600", "601", "603", "605", "000", "001", "002", "003"],
+      "star": ["688", "689"],
+      "chinext": ["300", "301", "302"],
+      "bj": ["8", "4", "920"]
+    },
+    "preset_start": "2020-01-01",
+    "final_target": "上市以来全量"
+  },
+  "limits": {
+    "github_file_max_mb": 100,
+    "jsdelivr_file_max_mb": 20,
+    "repo_recommended_max_mb": 1024,
+    "note": "全市场全历史 GB 级不适合 GitHub，后置对象存储/CDN。"
+  }
+}
