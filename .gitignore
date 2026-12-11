@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+# 过程报告（本地留存，不入库）
+manifest/_*
